@@ -1,9 +1,10 @@
 # Banking App
 
-A Java banking application built as a **learn-by-doing project**. The source
-contains only skeletons — every method body is a `TODO` with pseudocode
-describing what to build. Your job: read the pseudocode, write the real code,
-and make the tests pass.
+A Java banking application built as a **learn-by-doing project**. It is a
+fully working, in-memory banking system — domain models, repositories,
+services, and a runnable demo — with a complete JUnit test suite (48 tests,
+all green). Read it top to bottom to see encapsulation, inheritance,
+polymorphism, exceptions, and `Optional` in action.
 
 ## Project layout
 
@@ -48,36 +49,36 @@ BankingApp.main
   enforce rules (e.g. "can't withdraw more than the balance").
 - **Repositories** are dumb storage: `save(...)`, `findBy...(...)`.
 - **Services** contain the business logic and coordinate repositories.
-- **Tests** define what "correct" means. Write code until they're green.
+- **Tests** define what "correct" means — `mvn test` runs all 48.
 
-## Build & test
+## Build, test & run
 
 ```sh
 mvn compile     # compile only
 mvn test        # compile + run all tests
+java -cp target/classes banking.BankingApp   # run the demo (after mvn compile)
 ```
 
 Requires Java 21+ (Maven picks it up automatically if it's your default JDK).
 
-## Suggested order of work
+## Reading order (also the order it was built in)
 
 1. `exception/` — three tiny classes, learn `extends` and `super(...)`
-2. `model/Transaction.java` — constructor + `LocalDateTime.now()`;
-   makes `TransactionTest` pass
+2. `model/Transaction.java` — constructor + `LocalDateTime.now()`
 3. `model/Customer.java`, `model/Account.java`, then the two subclasses —
    learn fields, constructors, getters, `abstract`, `@Override`
 4. `repository/` — learn `Map`, `Optional`, `List`
 5. `service/AccountService.java` — first real logic
 6. `service/TransferService.java` — think carefully about ordering
+   (withdraw before deposit, so a failed transfer moves nothing)
 7. `service/BankService.java` + `BankingApp.main` — wire it all together
-8. Fill in the test TODOs as you go — tests first is even better
 
 ## Key concepts you'll meet
 
 - **Encapsulation** — fields are `private`, access via getters/methods
 - **Inheritance** — `CheckingAccount`/`SavingsAccount` extend `Account`
 - **Polymorphism** — `getMinimumBalance()` gives each account type its own rule
-- **Exceptions** — `throw` for errors, `try/catch` (or let them propagate) for handling
-- **Optional** — a box that may or may not contain a value
+- **Exceptions** — `throw` for errors; failed operations record no transaction
+- **Optional** — repositories return `Optional` instead of `null`
 - **Dependency injection** — services receive repositories via constructor
 - **TDD-ish loop** — write/complete a test → write code → `mvn test` → fix → repeat
